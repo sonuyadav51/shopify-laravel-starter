@@ -1,0 +1,6 @@
+name = "Laravel"
+roles = ["frontend", "backend"]
+webhooks_path = "/webhooks"
+
+[commands]
+dev = "php artisan serve"

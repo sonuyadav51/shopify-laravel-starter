@@ -1,0 +1,26 @@
+# Filled in by `shopify app config link` / `shopify app dev`. Deploy changes with `shopify app deploy`.
+client_id = ""
+name = "Laravel starter app"
+application_url = "https://example.com"
+embedded = true
+
+[access_scopes]
+# Ask only for what you use. read_products powers the example product count.
+scopes = "read_products"
+
+[access.admin]
+# Lets the page call the Admin GraphQL API straight from the browser (fetch "shopify:admin/api/graphql.json").
+embedded_app_direct_api_access = true
+direct_api_mode = "online"
+
+[webhooks]
+api_version = "2026-10"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app/uninstalled" ]
+  uri = "/webhooks"
+
+  # Required for App Store apps: privacy requests from customers and shops.
+  [[webhooks.subscriptions]]
+  compliance_topics = [ "customers/data_request", "customers/redact", "shop/redact" ]
+  uri = "/webhooks"
